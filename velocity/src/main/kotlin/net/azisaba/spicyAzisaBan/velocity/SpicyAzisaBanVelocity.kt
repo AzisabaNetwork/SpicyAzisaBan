@@ -12,8 +12,9 @@ import net.azisaba.spicyAzisaBan.common.scheduler.ScheduledTask
 import net.azisaba.spicyAzisaBan.punishment.Punishment
 import net.azisaba.spicyAzisaBan.struct.LoginData
 import net.azisaba.spicyAzisaBan.velocity.command.VelocityCommand
-import net.azisaba.spicyAzisaBan.velocity.event.VelocitySABLoginEvent
-import net.azisaba.spicyAzisaBan.velocity.event.VelocityPunishmentEvent
+import net.azisaba.spicyAzisaBan.velocity.events.VelocitySABLoginEvent
+import net.azisaba.spicyAzisaBan.velocity.events.VelocityPunishmentEvent
+import net.azisaba.spicyAzisaBan.velocity.events.VelocityPunishmentRemovedEvent
 import net.azisaba.spicyAzisaBan.velocity.util.VelocityComponent
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer
 import java.io.File
@@ -89,5 +90,9 @@ class SpicyAzisaBanVelocity(private val server: ProxyServer): SpicyAzisaBan() {
 
     override fun callPunishmentEvent(punishment: Punishment) {
         server.eventManager.fire(VelocityPunishmentEvent(punishment))
+    }
+
+    override fun callPunishmentRemovedEvent(punishment: Punishment) {
+        server.eventManager.fire(VelocityPunishmentRemovedEvent(punishment))
     }
 }

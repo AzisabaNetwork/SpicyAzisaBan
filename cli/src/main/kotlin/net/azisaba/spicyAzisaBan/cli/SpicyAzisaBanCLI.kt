@@ -80,4 +80,5 @@ class SpicyAzisaBanCLI: SpicyAzisaBan() {
 
     override fun callSABLoginEvent(loginData: LoginData) {}
     override fun callPunishmentEvent(punishment: Punishment) {}
+    override fun callPunishmentRemovedEvent(punishment: Punishment) {}
 }

@@ -75,6 +75,7 @@ class TimerTasks(private val connection: SQLConnection) {
                             continue
                         }
                         p.clearCache()
+                        SpicyAzisaBan.instance.callPunishmentRemovedEvent(p)
                         if (!SpicyAzisaBan.instance.connection.eventsByUs.contains(e.id)) {
                             val td = connection.unpunish.findOne(FindOptions.Builder().addWhere("punish_id", id).build())
                                 .complete()

@@ -226,6 +226,7 @@ abstract class SpicyAzisaBan {
     abstract fun convertComponent(component: net.kyori.adventure.text.Component): Component
     abstract fun callSABLoginEvent(loginData: LoginData)
     abstract fun callPunishmentEvent(punishment: Punishment)
+    abstract fun callPunishmentRemovedEvent(punishment: Punishment)
 
     class Settings {
 

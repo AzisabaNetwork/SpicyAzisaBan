@@ -3,8 +3,9 @@ package net.azisaba.spicyAzisaBan.bungee
 import net.azisaba.spicyAzisaBan.PlatformType
 import net.azisaba.spicyAzisaBan.SpicyAzisaBan
 import net.azisaba.spicyAzisaBan.bungee.command.BungeeCommand
-import net.azisaba.spicyAzisaBan.bungee.event.BungeeSABLoginEvent
-import net.azisaba.spicyAzisaBan.bungee.event.BungeePunishmentEvent
+import net.azisaba.spicyAzisaBan.bungee.events.BungeeSABLoginEvent
+import net.azisaba.spicyAzisaBan.bungee.events.BungeePunishmentEvent
+import net.azisaba.spicyAzisaBan.bungee.events.BungeePunishmentRemovedEvent
 import net.azisaba.spicyAzisaBan.bungee.util.BungeeUtil.toCommon
 import net.azisaba.spicyAzisaBan.common.Actor
 import net.azisaba.spicyAzisaBan.common.PlayerActor
@@ -86,5 +87,9 @@ class SpicyAzisaBanBungee: SpicyAzisaBan() {
 
     override fun callPunishmentEvent(punishment: Punishment) {
         BungeePlugin.instance.proxy.pluginManager.callEvent(BungeePunishmentEvent(punishment))
+    }
+
+    override fun callPunishmentRemovedEvent(punishment: Punishment) {
+        BungeePlugin.instance.proxy.pluginManager.callEvent(BungeePunishmentRemovedEvent(punishment))
     }
 }
