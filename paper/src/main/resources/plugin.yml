@@ -1,0 +1,8 @@
+name: SpicyAzisaBan
+version: "@version@"
+main: net.azisaba.spicyAzisaBan.paper.SpicyAzisaBanPaper
+api-version: "1.20"
+description: Backend server addon of SpicyAzisaBan (mute state is synchronized from the proxy via AziPluginMessaging)
+website: https://github.com/AzisabaNetwork/SpicyAzisaBan
+authors: [AzisabaNetwork]
+depend: [AziPluginMessaging]
