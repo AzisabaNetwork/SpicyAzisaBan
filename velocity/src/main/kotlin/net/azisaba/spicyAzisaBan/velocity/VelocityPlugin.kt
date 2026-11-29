@@ -8,6 +8,7 @@ import com.velocitypowered.api.proxy.ProxyServer
 import net.azisaba.spicyAzisaBan.SABConfig
 import net.azisaba.spicyAzisaBan.SpicyAzisaBan
 import net.azisaba.spicyAzisaBan.remapper.JarUtils
+import net.azisaba.spicyAzisaBan.velocity.apm.MuteStateSync
 import net.azisaba.spicyAzisaBan.velocity.listener.EventListeners
 import net.azisaba.spicyAzisaBan.velocity.listener.LockdownListener
 import net.azisaba.spicyAzisaBan.velocity.listener.PlayerDataUpdaterListener
@@ -62,12 +63,31 @@ class VelocityPlugin @Inject constructor(val server: ProxyServer, private val lo
             if (!SABConfig.debugBuild) SpicyAzisaBan.debugLevel = 0
             server.eventManager.register(this, EventListeners)
             server.eventManager.register(this, PlayerDataUpdaterListener)
+            registerMuteStateSync()
         } catch (e: Exception) {
             logger.error("Fatal error occurred while initializing the plugin", e)
             if (SABConfig.database.failsafe) {
                 logger.info("Failsafe is enabled, locking down the server")
                 server.eventManager.register(this, LockdownListener)
             }
+        }
+    }
+
+    /**
+     * Sends the mute state to backend servers (used by the Paper plugin) if AziPluginMessaging is installed.
+     * AziPluginMessaging depends on SpicyAzisaBan, so we can't declare the dependency in the other way; its classes are
+     * resolved through the other plugin class loaders at runtime.
+     */
+    private fun registerMuteStateSync() {
+        if (!server.pluginManager.isLoaded("azi-plugin-messaging")) {
+            logger.info("AziPluginMessaging is not installed, mute state will not be sent to backend servers")
+            return
+        }
+        try {
+            MuteStateSync(server).register(this)
+            logger.info("Enabled mute state synchronization with backend servers (AziPluginMessaging)")
+        } catch (e: LinkageError) {
+            logger.warn("Could not enable mute state synchronization (AziPluginMessaging 4.4.0 or later is required)", e)
         }
     }
 }
