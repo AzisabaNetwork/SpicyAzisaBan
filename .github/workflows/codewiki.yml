@@ -1,0 +1,45 @@
+name: CodeWiki
+
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      custom_instruction:
+        type: string
+        default: ""
+        description: "Custom instruction for CodeWiki"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: codewiki-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  update-docs:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && github.event.deleted != true
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: acrylic-style/codewiki@9d303965b112b4f0b682e0d66b804c394a75f02b
+        with:
+          api_key: ${{ secrets.OPENAI_API_KEY }}
+          backend: 'agents'
+          model: gpt-6-luna
+          publish_target: wiki
+          github_token: ${{ github.token }}
+          instructions: |
+            ${{ inputs.custom_instruction }}
+            日本語Wikiを更新してください。
+            - 初回(ファイルが空っぽの場合や中身が実質的にないとき)は、現状のコードを調査したうえで必要そうなページを書いてください。
+            - コマンド一覧や機能一覧みたいなページを作るときは、「用途から探す」といった項目も用意してください。
+            - コマンドの場合、コマンドの使用例を用意し、機能の場合は「どういったときに使うか」のような例を、もし該当する場合、できれば書いてください。
+            - push の差分から影響するページを特定し、現行コードで仕様を確認してください。コマンドや設定が変わったときは、一覧、使用例、関連リンクも見直してください。
+            - リンクには`.md`をつけないでください。もしすでについている場合は、削除してください。
+            - CodeWiki自体のドキュメントは作らないでください。
