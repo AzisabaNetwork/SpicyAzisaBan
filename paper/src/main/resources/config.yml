@@ -3,11 +3,13 @@
 # The mute state of each player is sent from the proxy (SpicyAzisaBan + AziPluginMessaging on Velocity) shortly after
 # the player joins this server. This plugin does not connect to the database.
 
-# If true, players cannot edit signs until the mute state is received from the proxy (usually 1-2 seconds after joining).
-# This also blocks editing signs if AziPluginMessaging on the proxy is not working.
+# If true, players cannot edit signs or rename items with an anvil until the mute state is received from the proxy (usually 1-2 seconds after joining).
+# This also blocks them if AziPluginMessaging on the proxy is not working.
 deny-when-unknown: true
 
 # Messages (MiniMessage format). Set to "" to send nothing.
 messages:
   sign-edit-muted: "<red>You cannot edit signs while you are muted."
   sign-edit-unknown: "<red>Your mute state is being checked. Please try again in a moment."
+  anvil-rename-muted: "<red>You cannot rename items while you are muted."
+  anvil-rename-unknown: "<red>Your mute state is being checked. Please try again in a moment."

@@ -8,6 +8,8 @@ data class PaperSettings(
     val denyWhenUnknown: Boolean,
     val signEditMutedMessage: Component?,
     val signEditUnknownMessage: Component?,
+    val anvilRenameMutedMessage: Component?,
+    val anvilRenameUnknownMessage: Component?,
 ) {
     companion object {
         fun load(config: ConfigurationSection): PaperSettings =
@@ -15,6 +17,8 @@ data class PaperSettings(
                 denyWhenUnknown = config.getBoolean("deny-when-unknown", true),
                 signEditMutedMessage = config.getString("messages.sign-edit-muted").toComponentOrNull(),
                 signEditUnknownMessage = config.getString("messages.sign-edit-unknown").toComponentOrNull(),
+                anvilRenameMutedMessage = config.getString("messages.anvil-rename-muted").toComponentOrNull(),
+                anvilRenameUnknownMessage = config.getString("messages.anvil-rename-unknown").toComponentOrNull(),
             )
 
         private fun String?.toComponentOrNull(): Component? =
