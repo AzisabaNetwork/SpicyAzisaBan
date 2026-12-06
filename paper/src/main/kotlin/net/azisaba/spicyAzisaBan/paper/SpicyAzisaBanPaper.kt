@@ -1,6 +1,7 @@
 package net.azisaba.spicyAzisaBan.paper
 
 import net.azisaba.spicyAzisaBan.paper.listener.AnvilListener
+import net.azisaba.spicyAzisaBan.paper.listener.BookListener
 import net.azisaba.spicyAzisaBan.paper.listener.MuteStateListener
 import net.azisaba.spicyAzisaBan.paper.listener.SignListener
 import net.kyori.adventure.text.Component
@@ -19,6 +20,7 @@ class SpicyAzisaBanPaper : JavaPlugin() {
         server.pluginManager.registerEvents(MuteStateListener(this), this)
         server.pluginManager.registerEvents(SignListener(this), this)
         server.pluginManager.registerEvents(AnvilListener(this), this)
+        server.pluginManager.registerEvents(BookListener(this), this)
     }
 
     /**

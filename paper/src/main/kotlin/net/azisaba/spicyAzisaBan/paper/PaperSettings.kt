@@ -10,6 +10,8 @@ data class PaperSettings(
     val signEditUnknownMessage: Component?,
     val anvilRenameMutedMessage: Component?,
     val anvilRenameUnknownMessage: Component?,
+    val bookEditMutedMessage: Component?,
+    val bookEditUnknownMessage: Component?,
 ) {
     companion object {
         fun load(config: ConfigurationSection): PaperSettings =
@@ -19,6 +21,8 @@ data class PaperSettings(
                 signEditUnknownMessage = config.getString("messages.sign-edit-unknown").toComponentOrNull(),
                 anvilRenameMutedMessage = config.getString("messages.anvil-rename-muted").toComponentOrNull(),
                 anvilRenameUnknownMessage = config.getString("messages.anvil-rename-unknown").toComponentOrNull(),
+                bookEditMutedMessage = config.getString("messages.book-edit-muted").toComponentOrNull(),
+                bookEditUnknownMessage = config.getString("messages.book-edit-unknown").toComponentOrNull(),
             )
 
         private fun String?.toComponentOrNull(): Component? =
