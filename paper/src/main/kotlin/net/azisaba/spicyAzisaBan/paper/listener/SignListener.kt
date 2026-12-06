@@ -1,7 +1,6 @@
 package net.azisaba.spicyAzisaBan.paper.listener
 
 import io.papermc.paper.event.player.PlayerOpenSignEvent
-import net.azisaba.spicyAzisaBan.paper.MuteStatus
 import net.azisaba.spicyAzisaBan.paper.SpicyAzisaBanPaper
 import org.bukkit.entity.Player
 import org.bukkit.event.EventHandler
@@ -30,14 +29,6 @@ class SignListener(private val plugin: SpicyAzisaBanPaper) : Listener {
         }
     }
 
-    private fun shouldDeny(player: Player): Boolean {
-        val settings = plugin.settings
-        val message = when (plugin.muteStates.getStatus(player.uniqueId)) {
-            MuteStatus.NOT_MUTED -> return false
-            MuteStatus.MUTED -> settings.signEditMutedMessage
-            MuteStatus.UNKNOWN -> if (settings.denyWhenUnknown) settings.signEditUnknownMessage else return false
-        }
-        message?.let { player.sendMessage(it) }
-        return true
-    }
+    private fun shouldDeny(player: Player): Boolean =
+        plugin.denyIfMuted(player, plugin.settings.signEditMutedMessage, plugin.settings.signEditUnknownMessage)
 }

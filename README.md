@@ -50,11 +50,11 @@ SpicyAzisaBan also supports multiple servers (such as multiple instances of Velo
 
 ### Paper (optional)
 
-The Paper plugin (`SpicyAzisaBan-Paper-*.jar`) applies punishments on backend servers. Currently it prevents muted players from editing signs.
+The Paper plugin (`SpicyAzisaBan-Paper-*.jar`) applies punishments on backend servers. Currently it prevents muted players from editing signs, writing in books and renaming items with an anvil.
 
 - Requires [AziPluginMessaging](https://github.com/AzisabaNetwork/AziPluginMessaging) 4.4.0 or later on both Velocity and the backend servers.
 - The backend server does not connect to the database. Velocity sends the mute state of each player (with the server/group scope and exempt permissions already resolved) shortly after the player joins the server, and again when the player is muted or unmuted.
-- Until the mute state is received (usually 1-2 seconds after joining), editing signs is denied. This can be changed with `deny-when-unknown` in `plugins/SpicyAzisaBan/config.yml` on the backend server.
+- Until the mute state is received (usually 1-2 seconds after joining), editing signs, writing in books and renaming items are denied. This can be changed with `deny-when-unknown` in `plugins/SpicyAzisaBan/config.yml` on the backend server.
 
 ## 📝Configuration
 
